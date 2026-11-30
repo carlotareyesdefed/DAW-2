@@ -9,7 +9,7 @@ function e(string $texto): string
 
 $error = '';
 $talleres = [];
-
+$inscripciones = [];
 
 try {
     $repo = new TallerRepositorio(conectar());
@@ -18,12 +18,25 @@ try {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $accion = (string) ($_POST['accion'] ?? '');
+            $id = filter_var(
+                $_POST['id'] ?? null,
+                FILTER_VALIDATE_INT,
+                ['options' => ['min_range' => 1]]
+            );
+
+            if ($id === false) {
+                throw new InvalidArgumentException('Id no válido.');
+            }
 
             if ($accion === 'inscribir') {
-                $repo->inscribir((int) $_POST['id'] ?? null, (string) ($_POST['nombre'] ?? ''), (string) ($_POST['email'] ?? ''));
+                $repo->inscribir($id, (string) ($_POST['nombre'] ?? ''), (string) ($_POST['email'] ?? ''));
 
             } elseif ($accion === 'cancelar') {
-                $repo->cancelar((int) $_POST['id'] ?? null);
+                if ($repo->cancelar($id) === false) {
+                    throw new InvalidArgumentException(
+                        'La inscripción no existe.'
+                    );
+                }
 
             } else {
                 throw new InvalidArgumentException('Acción no válida.');
@@ -31,7 +44,6 @@ try {
 
             header('Location: index.php');
             exit;
-
         }
 
     } catch (InvalidArgumentException $errorValidacion) {
@@ -96,7 +108,7 @@ try {
     <form action="index.php" method="post" style="display:inline">
         <input type="hidden" name="accion" value="inscribir">
         <input name="nombre" placeholder="Introduce tu nombre" required>
-        <input name="email" placeholder="Introduce tu email" required>
+        <input type="email" name="email" placeholder="Introduce tu email" required>
         <label for="taller">Taller:</label>
         <select id="taller" name="id" required>
             <option value="" disabled selected>Elige una opción</option>
@@ -116,6 +128,7 @@ try {
                 <th>Nombre</th>
                 <th>Correo</th>
                 <th>Estado</th>
+                <th>Acciones</th>
             </tr>
         </thead>
 
@@ -126,12 +139,13 @@ try {
                     <td><?= e($inscripcion['nombre']) ?></td>
                     <td><?= e($inscripcion['email']) ?></td>
                     <td><?= e(ucfirst($inscripcion['estado'])) ?></td>
-
-                    <form action="index.php" method="post">
-                        <input type="hidden" name="accion" value="cancelar">
-                        <input type="hidden" name="id" value="<?= (int) $inscripcion['id'] ?>">
-                        <td><button type="submit">Cancelar</button></td>
-                    </form>
+                    <td>
+                        <form action="index.php" method="post">
+                            <input type="hidden" name="accion" value="cancelar">
+                            <input type="hidden" name="id" value="<?= (int) $inscripcion['id'] ?>">
+                            <button type="submit">Cancelar</button>
+                        </form>
+                    </td>
                 </tr>
             <?php endforeach; ?>
         </tbody>
