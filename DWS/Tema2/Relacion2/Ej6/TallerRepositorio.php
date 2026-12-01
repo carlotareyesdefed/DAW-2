@@ -40,7 +40,6 @@ class TallerRepositorio
         }
 
         return $resultado;
-
     }
 
     public function listarInscripciones(): array
@@ -107,37 +106,39 @@ class TallerRepositorio
             throw new InvalidArgumentException('Id no válido.');
         }
 
-        $inscripciones = $this->listarInscripciones();
+        // Buscar la inscripción.
+        $sql = 'SELECT id, taller_id, estado FROM inscripcion WHERE id = ?';
 
-        foreach ($inscripciones as $inscripcion) {
+        $sentencia = $this->pdo->prepare($sql);
+        $sentencia->execute([$inscripcionId]);
+        $inscripcion = $sentencia->fetch();
 
-            if ($inscripcion['id'] === $inscripcionId) {
+        // Comprobar si existe.
+        if ($inscripcion === false) {
+            return false;
+        }
 
-                // Eliminar la inscripción.
-                $sentencia = $this->pdo->prepare('DELETE FROM inscripcion WHERE id = ?');
-                $sentencia->execute([$inscripcionId]);
+        // Eliminar la inscripción.
+        $sentencia = $this->pdo->prepare('DELETE FROM inscripcion WHERE id = ?');
+        $sentencia->execute([$inscripcionId]);
 
-                // Si estaba confirmada, cubrir la plaza libre.
-                if ($inscripcion['estado'] === 'confirmada') {
+        // Si estaba confirmada, cubrir la plaza libre.
+        if ($inscripcion['estado'] === 'confirmada') {
 
-                    $sql = "SELECT id FROM inscripcion WHERE estado = 'espera' AND taller_id = ? ORDER BY id LIMIT 1";
+            $sql = "SELECT id FROM inscripcion WHERE estado = 'espera' AND taller_id = ? ORDER BY id LIMIT 1";
 
-                    $sentencia = $this->pdo->prepare($sql);
-                    $sentencia->execute([$inscripcion['taller_id']]);
+            $sentencia = $this->pdo->prepare($sql);
+            $sentencia->execute([$inscripcion['taller_id']]);
 
-                    $confirmada = $sentencia->fetch();
+            $confirmada = $sentencia->fetch();
 
-                    if ($confirmada !== false) {
+            if ($confirmada !== false) {
 
-                        $sentencia = $this->pdo->prepare("UPDATE inscripcion SET estado = 'confirmada' WHERE id = ?");
-                        $sentencia->execute([$confirmada['id']]);
-                    }
-                }
-
-                return true;
+                $sentencia = $this->pdo->prepare("UPDATE inscripcion SET estado = 'confirmada' WHERE id = ?");
+                $sentencia->execute([$confirmada['id']]);
             }
         }
 
-        return false;
+        return true;
     }
 }
