@@ -19,29 +19,97 @@ function e(string $valor): string
     return htmlspecialchars($valor, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
+// Recuperar y validar la cookie.
+$preferencia = $_COOKIE['arcade_juego'] ?? 'todos';
+
+if (in_array($preferencia, $juegos, true)) {
+    $filtro = $preferencia;
+}
+
 try {
     $repo = new PartidaRepositorio(conectar());
-    // POST accion=guardar (alias, juego, puntos) y accion=preferencia (filtro).
+
+    // Procesar los formularios.
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-        $accion = (string) ($_POST['accion'] ?? '');
+        try {
+            $accion = (string) ($_POST['accion'] ?? '');
 
-        if ($accion === 'guardar') {
-            $repo->guardar((string) ($_POST['alias'] ?? ''), (string) ($_POST['juego'] ?? ''), ($_POST['puntos'] ?? ''));
+            if ($accion === 'guardar') {
 
-        } elseif ($accion === 'preferencia') {
-            $filtro = (string) ($_POST['filtro'] ?? 'todos');
+                // Recoger los datos.
+                $alias = trim($_POST['alias']) ?? '';
+                $juego = $_POST['juego'] ?? '';
+                $puntos = $_POST['puntos'] ?? '';
 
-        } else {
-            throw new InvalidArgumentException('Acción no válida.');
+                // Validar los tipos.
+                if (!is_string($alias) || !is_string($juego) || !is_string($puntos)) {
+                    throw new InvalidArgumentException('Comprueba los datos de la partida.');
+                }
+
+                // Validar los puntos.
+                $puntos = filter_var(
+                    $puntos,
+                    FILTER_VALIDATE_INT,
+                    ['options' => ['min_range' => 0, 'max_range' => 99999]]
+                );
+
+                // Validar los campos.
+                if (
+                    mb_strlen($alias) < 2 ||
+                    mb_strlen($alias) > 24 ||
+                    !in_array($juego, $juegos, true) ||
+                    $puntos === false
+                ) {
+                    throw new InvalidArgumentException('Comprueba los datos de la partida.');
+                }
+
+                // Insertar partida.
+                $repo->guardar($alias, $juego, $puntos);
+
+            } elseif ($accion === 'preferencia') {
+
+                $preferencia = $_POST['filtro'] ?? '';
+
+                // Validar el filtro.
+                if ($preferencia !== 'todos' && !in_array($preferencia, $juegos, true)) {
+                    throw new InvalidArgumentException('El juego elegido no es válido.');
+                }
+
+                if ($preferencia === 'todos') {
+                    // Eliminar cookie.
+                    setcookie('arcade_juego', '', [
+                        'expires' => time() - 3600,
+                        'path' => '/',
+                        'httponly' => true,
+                        'samesite' => 'Lax'
+                    ]);
+
+                } else {
+                    // Guardar cookie durante 7 días.
+                    setcookie('arcade_juego', $preferencia, [
+                        'expires' => time() + 7 * 24 * 60 * 60,
+                        'path' => '/',
+                        'httponly' => true,
+                        'samesite' => 'Lax'
+                    ]);
+                }
+
+            } else {
+                throw new InvalidArgumentException('Opción desconocida.');
+            }
+
+            // Redirigir si la operación ha sido correcta.
+            header('Location: index.php');
+            exit;
+
+        } catch (InvalidArgumentException $e) {
+            $error = $e->getMessage();
         }
-        $ranking = $repo->listar($filtro);
-
     }
+    // Consultar siempre el ranking.
+    $ranking = $repo->listar($filtro === 'todos' ? null : $filtro);
 
-    // TODO: cookie arcade_juego (7 dias), o eliminar con filtro=todos.
-    // En operaciones correctas, redirigir a index.php.
-    // TODO: validar $_COOKIE["arcade_juego"] y llamar a $repo->listar(...).
 } catch (PDOException $e) {
     error_log($e->getMessage());
     $error = 'No se pudo realizar la operación en la base de datos.';

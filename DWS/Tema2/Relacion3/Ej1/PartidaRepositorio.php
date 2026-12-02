@@ -13,7 +13,7 @@ class PartidaRepositorio
 
     public function listar(?string $juego): array
     {
-        if ($juego === 'todos' || $juego === null) {
+        if ($juego === null) {
             $sql = 'SELECT * FROM partida ORDER BY puntos DESC, id DESC LIMIT 10';
 
             $sentencia = $this->pdo->prepare($sql);
@@ -31,24 +31,14 @@ class PartidaRepositorio
 
     public function guardar(string $alias, string $juego, int $puntos): void
     {
-        // INSERT preparado; utilizar :alias, :juego y :puntos.
-        $juegos = ['Nebula Run', 'Kart Turbo', 'Dungeon Bits'];
-        $alias = trim($alias);
-        $juego = trim($juego);
+        $sql = 'INSERT INTO partida(alias_jugador, juego, puntos) VALUES (:alias, :juego, :puntos)';
 
-        if (
-            $alias === '' || strlen($alias) < 2 || strlen($alias) > 24 || $juego === '' || !in_array($juego, $juegos, true) || filter_var(
-                $puntos,
-                FILTER_VALIDATE_INT,
-                ['options' => ['min_range' => 0, 'max_range' => 99999]]
-            ) === false
-        ) {
-            throw new InvalidArgumentException('Comprueba los datos de la partida.');
-        }
-
-        $sql = 'INSERT INTO partida(alias_jugador, juego, puntos) VALUES (?, ?, ?)';
         $sentencia = $this->pdo->prepare($sql);
-        $sentencia->execute([$alias, $juego, $puntos]);
+        $sentencia->execute([
+            'alias' => $alias,
+            'juego' => $juego,
+            'puntos' => $puntos
+        ]);
 
     }
 }
