@@ -39,14 +39,16 @@ try {
       if ($accion === 'guardar') {
 
         // Recoger los datos.
-        $titulo = trim($_POST['titulo'] ?? '');
-        $nivel = trim($_POST['nivel'] ?? '');
+        $titulo = $_POST['titulo'] ?? '';
+        $nivel = $_POST['nivel'] ?? '';
         $recompensa = $_POST['recompensa'] ?? '';
 
         // Validar los tipos.
         if (!is_string($titulo) || !is_string($nivel) || !is_string($recompensa)) {
-          throw new InvalidArgumentException('Comprueba los datos introducidos.');
+          throw new InvalidArgumentException('Comprueba los datos de la misión.');
         }
+
+        $titulo = trim($titulo);
 
         // Validar recompensa.
         $recompensa = filter_var(
@@ -74,7 +76,7 @@ try {
         $id = filter_var(
           $_POST['id'] ?? '',
           FILTER_VALIDATE_INT,
-          ['options' => ['min_range' => 0]]
+          ['options' => ['min_range' => 1]]
         );
 
         if ($id === false) {

@@ -14,17 +14,15 @@ class MisionRepositorio
     public function listar(?string $dificultad): array
     {
         if ($dificultad === null) {
-            $sql = 'SELECT * FROM mision ORDER BY id DESC';
-
-            $sentencia = $this->pdo->prepare($sql);
-            $sentencia->execute();
-
-        } else {
-            $sql = 'SELECT * FROM mision WHERE dificultad = ? ORDER BY id DESC';
-
-            $sentencia = $this->pdo->prepare($sql);
-            $sentencia->execute([$dificultad]);
+            return $this->pdo
+                ->query('SELECT * FROM mision ORDER BY id DESC')
+                ->fetchAll();
         }
+
+        $sql = 'SELECT * FROM mision WHERE dificultad = :dificultad ORDER BY id DESC';
+
+        $sentencia = $this->pdo->prepare($sql);
+        $sentencia->execute(['dificultad' => $dificultad]);
 
         return $sentencia->fetchAll();
     }
