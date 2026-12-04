@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zenit · Agencia digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- CSS generado por Tailwind. -->
+  <link href="./src/output.css" rel="stylesheet">
+</head>
+
+<!-- EXAMEN DE TAILWIND CSS -->
+<!-- Usa SOLO clases de Tailwind. -->
+
+<body>
+
+  <!-- =============== 1. HEADER CON NAV =============== -->
+  <header
+    class="flex h-20 px-6 md:px-0 justify-between md:justify-around items-center dark:bg-gray-900 dark:text-white border-b border-gray-200">
+    <!-- Logo " zenit." -->
+    <a class="text-2xl font-bold " href="">
+      <p>zenit <small class="text-green-400 dark:text-purple-400 text-2xl">.</small></p>
+    </a>
+
+    <!-- Enlaces: Servicios, Soporte, Contacto -->
+    <nav class="hidden md:block space-x-6 text-gray-600 dark:text-gray-300 font-semibold">
+      <a class="hover:text-green-400" href="">Servicios</a>
+      <a class="hover:text-green-400" href="">Soporte</a>
+      <a class="hover:text-green-400" href="">Contacto</a>
+    </nav>
+
+    <!-- Botón modo claro/oscuro (no le cambies el id) -->
+    <button id="btn-tema" type="button" aria-label="Cambiar entre modo claro y oscuro"
+      class="p-1 border border-gray-300 rounded-full cursor-pointer">
+      <span class="block dark:hidden">🌙</span>
+      <span class="hidden dark:block">☀️</span>
+    </button>
+  </header>
+
+  <main>
+    <!-- =============== 2. BANNER =============== -->
+    <section id="inicio" class="w-[90%] md:w-[60%] mx-auto py-25 text-center">
+      <!-- Título principal, subtítulo, 2 botones de llamada a la acción e imagen img/hero.png -->
+      <span
+        class="inline-block mb-5 text-[12px] font-bold text-green-700 bg-green-100 border border-green-500 py-1 px-2 rounded-2xl">Agencia
+        digital desde 2015</span>
+      <h1 class="max-w-200 mx-auto text-4xl md:text-6xl font-bold">Hacemos crecer tu negocio en <span
+          class="text-green-600">internet</span></h1>
+      <p class="text-gray-600 text-base md:text-lg mt-6 mb-9 max-w-155 mx-auto">Diseño web,
+        aplicaciones y
+        marketing con un equipo que te acompaña en cada paso. Sin tecnicismos.</p>
+      <div class="flex flex-col md:flex-row justify-center gap-4 pb-15">
+        <a class="bg-green-600 text-white px-4 py-3 rounded-xl text-[15px] shadow-xl" href="">
+          Pide tu presupuesto gratis
+        </a>
+
+        <a class="border border-gray-400 dark:border-gray-600 px-4 py-3 rounded-xl font-semibold text-[15px]" href="">
+          Ver servicios
+        </a>
+      </div>
+
+      <img class="w-[90%] mx-auto" src="img/hero.png" alt="">
+    </section>
+
+    <!-- =============== 3. SERVICIOS =============== -->
+    <section class="text-center bg-gray-100 pt-25" id="servicios">
+      <span class="text-green-600 text-sm">SERVICIOS</span>
+      <h2 class="text-3xl md:text-4xl font-bold">Todo lo que tu marca necesita</h2>
+      <p class="text-gray-600 text-base md:text-lg mt-3 mb-15">Un solo equipo para que tu proyecto
+        salga adelante.</p>
+
+      <div class="w-[90%] mx-auto grid md:grid-cols-4 gap-8 pb-20 text-start">
+        <article class="bg-white border border-gray-200 p-6 rounded-2xl">
+          <img class="bg-green-200 p-3 rounded-xl w-15" src="img/icono-web.png" alt="">
+          <h3 class="text-lg mt-3 mb-2 font-bold">Diseño web</h3>
+          <p class="text-gray-600 max-w-70">Webs rápidas, bonitas y que se ven bien en cualquier pantalla.</p>
+        </article>
+
+        <article class="bg-white border border-gray-200 p-6 rounded-2xl">
+          <img class="bg-blue-200 p-3 rounded-xl w-15" src="img/icono-apps.png" alt="">
+          <h3 class="text-lg mt-3 mb-2 font-bold">Apps móviles</h3>
+          <p class="text-gray-600 max-w-70"> Aplicaciones para iOS y Android que tus clientes querrán usar..</p>
+        </article>
+
+        <article class="bg-white border border-gray-200 p-6 rounded-2xl">
+          <img class="bg-yellow-200 p-3 rounded-xl w-15" src="img/icono-marketing.png" alt="">
+          <h3 class="text-lg mt-3 mb-2 font-bold">Marketing</h3>
+          <p class="text-gray-600 max-w-70">Webs rápidas, bonitas y que se ven bien en cualquier pantalla.</p>
+        </article>
+
+        <article class="bg-white border border-gray-200 p-6 rounded-2xl">
+          <img class="bg-red-200 p-3 rounded-xl w-15" src="img/icono-seguridad.png" alt="">
+          <h3 class="text-lg mt-3 mb-2 font-bold">Ciberseguridad</h3>
+          <p class="text-gray-600 max-w-70">Protegemos tu web y los datos de tus clientes las 24 horas..</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- =============== 4. SOPORTE =============== -->
+    <section class="text-center pt-25" id="soporte">
+      <span class="text-green-600 text-sm">SOPORTE</span>
+      <h2 class="text-3xl md:text-4xl font-bold">Estamos aquí para ayudarte</h2>
+      <p class="text-gray-600 text-base md:text-lg mt-3 mb-15">Personas reales que te responden en
+        minutos.</p>
+
+      <div class="w-[90%] mx-auto grid md:grid-cols-3 gap-8 pb-20">
+        <article class="bg-white border border-gray-200 py-8 rounded-2xl">
+          <span class="bg-green-200 p-3 rounded-full">💬</span>
+          <h3 class="text-lg mt-6 mb-2 font-bold">Chat 24/7</h3>
+          <p class="text-gray-600 mb-2">Respuesta en menos de 2 minutos.</p>
+          <a href="" class="text-green-600 font-bold">Abrir chat →</a>
+        </article>
+
+        <article class="bg-white border border-gray-200 py-8  rounded-2xl">
+          <span class="bg-green-200 p-3 rounded-full">📞</span>
+          <h3 class="text-lg mt-6 mb-2 font-bold">Teléfono</h3>
+          <p class="text-gray-600 mb-2">De lunes a viernes, de 8:00 a 20:00.</p>
+          <a href="" class="text-green-600 font-bold">910 123 456 →</a>
+        </article>
+
+        <article class="bg-white border border-gray-200 py-8 rounded-2xl">
+          <span class="bg-green-200 p-3 rounded-full">📚</span>
+          <h3 class="text-lg mt-6 mb-2 font-bold">Centro de ayuda</h3>
+          <p class="text-gray-600 mb-2">Más de 300 guías paso a paso.</p>
+          <a href="" class="text-green-600 font-bold">Ver guías →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- =============== 5. CONTACTO =============== -->
+    <section class="bg-gray-100 pt-25 pb-20" id="contacto">
+      <div class="grid md:grid-cols-2 w-[80%] mx-auto">
+        <div>
+          <span class="text-green-600 text-sm">CONTACTO</span>
+          <h2 class="text-3xl md:text-4xl font-bold">Hablemos de tu proyecto</h2>
+          <p class="text-gray-600 text-base md:text-lg mt-3 mb-10">Cuéntanos tu idea y te enviamos un presupuesto en 24
+            horas.</p>
+
+          <ul>
+            <li class="mb-4">📍 Calle Gran Vía, 28 · Madrid</li>
+            <li class="mb-4">✉️ hola@zenit.es</li>
+            <li class="mb-12 md:mb-4">☎️ 910 123 456</li>
+          </ul>
+        </div>
+
+        <form class="bg-white border border-gray-200 rounded-3xl p-6 shadow-xl max-h-60" action="">
+          <label class="block text-sm font-bold mb-3" for="correo">Tu correo electrónico</label>
+          <input class="text-gray-600 rounded-xl p-3 border border-gray-400 mr-2" type="email" id="correo" name="correo"
+            placeholder="tu@correo.com" required>
+          <button class="block md:inline-flex rounded-xl bg-green-600 text-white font-bold p-3 mt-5 shadow-xl"
+            type="submit">Enviar</button>
+          <span class="block text-sm text-gray-600 mt-3">Te respondemos en menos de 24 horas.</span>
+        </form>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- =============== 6. FOOTER =============== -->
+  <footer class="text-center md:flex md:justify-around py-9 bg-gray-900">
+    <!-- Logo, enlaces (Servicios, Soporte, Contacto) y copyright -->
+    <a class="text-white text-2xl font-bold" href="">
+      <p>zenit <small class="text-green-400 dark:text-purple-400 text-2xl">.</small></p>
+    </a>
+
+    <div class="text-gray-300 space-x-5 m-5 md:m-0">
+      <a class="hover:text-green-400" href="">Servicios</a>
+      <a class="hover:text-green-400" href="">Soporte</a>
+      <a class="hover:text-green-400" href="">Contacto</a>
+    </div>
+
+    <small class="text-gray-300">© 2026 Zenit Agencia Digital</small>
+  </footer>
+
+  <script>
+    const boton = document.querySelector("#btn-tema");
+
+    boton.addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+
+    });
+  </script>
+
+</body>
+
+</html>
