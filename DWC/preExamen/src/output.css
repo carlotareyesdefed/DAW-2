@@ -17,6 +17,8 @@
     --color-violet-500: oklch(60.6% 0.25 292.717);
     --color-violet-600: oklch(54.1% 0.281 293.009);
     --color-violet-900: oklch(38% 0.189 293.745);
+    --color-purple-300: oklch(82.7% 0.119 306.383);
+    --color-purple-500: oklch(62.7% 0.265 303.9);
     --color-purple-600: oklch(55.8% 0.288 302.321);
     --color-slate-100: oklch(96.8% 0.007 247.896);
     --color-slate-200: oklch(92.9% 0.013 255.508);
@@ -55,8 +57,6 @@
     --text-4xl--line-height: calc(2.5 / 2.25);
     --text-5xl: 3rem;
     --text-5xl--line-height: 1;
-    --text-6xl: 3.75rem;
-    --text-6xl--line-height: 1;
     --text-7xl: 4.5rem;
     --text-7xl--line-height: 1;
     --font-weight-medium: 500;
@@ -255,9 +255,6 @@
   .mx-auto {
     margin-inline: auto;
   }
-  .my-2 {
-    margin-block: calc(var(--spacing) * 2);
-  }
   .\!mt-\[15px\] {
     margin-top: 15px !important;
   }
@@ -281,9 +278,6 @@
   }
   .mt-8 {
     margin-top: calc(var(--spacing) * 8);
-  }
-  .mt-10 {
-    margin-top: calc(var(--spacing) * 10);
   }
   .mt-\[22px\] {
     margin-top: 22px;
@@ -357,9 +351,6 @@
   .h-12 {
     height: calc(var(--spacing) * 12);
   }
-  .h-20 {
-    height: calc(var(--spacing) * 20);
-  }
   .h-\[22px\] {
     height: 22px;
   }
@@ -384,26 +375,14 @@
   .w-30 {
     width: calc(var(--spacing) * 30);
   }
-  .w-110 {
-    width: calc(var(--spacing) * 110);
-  }
-  .w-130 {
-    width: calc(var(--spacing) * 130);
-  }
   .w-\[22px\] {
     width: 22px;
   }
   .w-\[25px\] {
     width: 25px;
   }
-  .w-\[60\%\] {
-    width: 60%;
-  }
   .w-\[90\%\] {
     width: 90%;
-  }
-  .w-\[90\] {
-    width: 90;
   }
   .w-\[119px\] {
     width: 119px;
@@ -456,9 +435,6 @@
   .grid-cols-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .grid-cols-4 {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
   .flex-col {
     flex-direction: column;
   }
@@ -501,16 +477,8 @@
   .gap-10 {
     gap: calc(var(--spacing) * 10);
   }
-  .gap-20 {
-    gap: calc(var(--spacing) * 20);
-  }
   .gap-\[42px\] {
     gap: 42px;
-  }
-  :where(.space-x-3 > :not(:last-child)) {
-    --tw-space-x-reverse: 0;
-    margin-inline-start: calc(calc(var(--spacing) * 3) * var(--tw-space-x-reverse));
-    margin-inline-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-x-reverse)));
   }
   :where(.space-x-5 > :not(:last-child)) {
     --tw-space-x-reverse: 0;
@@ -587,6 +555,9 @@
   }
   .border-gray-600 {
     border-color: var(--color-gray-600);
+  }
+  .border-gray-700 {
+    border-color: var(--color-gray-700);
   }
   .border-transparent {
     border-color: transparent;
@@ -692,9 +663,6 @@
   .p-3 {
     padding: calc(var(--spacing) * 3);
   }
-  .p-4 {
-    padding: calc(var(--spacing) * 4);
-  }
   .p-5 {
     padding: calc(var(--spacing) * 5);
   }
@@ -709,9 +677,6 @@
   }
   .p-10 {
     padding: calc(var(--spacing) * 10);
-  }
-  .p-15 {
-    padding: calc(var(--spacing) * 15);
   }
   .px-2 {
     padding-inline: calc(var(--spacing) * 2);
@@ -728,9 +693,6 @@
   .px-10 {
     padding-inline: calc(var(--spacing) * 10);
   }
-  .px-20 {
-    padding-inline: calc(var(--spacing) * 20);
-  }
   .px-\[18px\] {
     padding-inline: 18px;
   }
@@ -742,9 +704,6 @@
   }
   .py-3 {
     padding-block: calc(var(--spacing) * 3);
-  }
-  .py-4 {
-    padding-block: calc(var(--spacing) * 4);
   }
   .py-6 {
     padding-block: calc(var(--spacing) * 6);
@@ -848,23 +807,11 @@
     font-size: var(--text-xs);
     line-height: var(--tw-leading, var(--text-xs--line-height));
   }
-  .text-\[1px\] {
-    font-size: 1px;
-  }
-  .text-\[12pc\] {
-    font-size: 12pc;
-  }
   .text-\[12px\] {
     font-size: 12px;
   }
-  .text-\[14px\] {
-    font-size: 14px;
-  }
   .text-\[15px\] {
     font-size: 15px;
-  }
-  .text-\[18px\] {
-    font-size: 18px;
   }
   .text-\[29px\] {
     font-size: 29px;
@@ -1188,9 +1135,6 @@
     .md\:\!gap-\[17px\] {
       gap: 17px !important;
     }
-    .md\:gap-5 {
-      gap: calc(var(--spacing) * 5);
-    }
     .md\:gap-6 {
       gap: calc(var(--spacing) * 6);
     }
@@ -1341,11 +1285,33 @@
   .dark\:hidden:where(.dark, .dark *) {
     display: none;
   }
+  .dark\:border-400:where(.dark, .dark *) {
+    border-style: var(--tw-border-style);
+    border-width: 400px;
+  }
   .dark\:\!border-slate-600:where(.dark, .dark *) {
     border-color: var(--color-slate-600) !important;
   }
   .dark\:border-\[\#202a3c\]:where(.dark, .dark *) {
     border-color: #202a3c;
+  }
+  .dark\:border-gray-200:where(.dark, .dark *) {
+    border-color: var(--color-gray-200);
+  }
+  .dark\:border-gray-300:where(.dark, .dark *) {
+    border-color: var(--color-gray-300);
+  }
+  .dark\:border-gray-400:where(.dark, .dark *) {
+    border-color: var(--color-gray-400);
+  }
+  .dark\:border-gray-600:where(.dark, .dark *) {
+    border-color: var(--color-gray-600);
+  }
+  .dark\:border-gray-700:where(.dark, .dark *) {
+    border-color: var(--color-gray-700);
+  }
+  .dark\:border-gray-800:where(.dark, .dark *) {
+    border-color: var(--color-gray-800);
   }
   .dark\:\!bg-violet-500:where(.dark, .dark *) {
     background-color: var(--color-violet-500) !important;
@@ -1358,6 +1324,21 @@
   }
   .dark\:bg-\[\#242146\]:where(.dark, .dark *) {
     background-color: #242146;
+  }
+  .dark\:bg-black:where(.dark, .dark *) {
+    background-color: var(--color-black);
+  }
+  .dark\:bg-purple-300:where(.dark, .dark *) {
+    background-color: var(--color-purple-300);
+  }
+  .dark\:bg-purple-500:where(.dark, .dark *) {
+    background-color: var(--color-purple-500);
+  }
+  .dark\:bg-purple-600:where(.dark, .dark *) {
+    background-color: var(--color-purple-600);
+  }
+  .dark\:bg-transparent:where(.dark, .dark *) {
+    background-color: transparent;
   }
   .dark\:bg-violet-500:where(.dark, .dark *) {
     background-color: var(--color-violet-500);
@@ -1417,11 +1398,26 @@
   .dark\:text-\[\#edf1f7\]:where(.dark, .dark *) {
     color: #edf1f7;
   }
+  .dark\:text-gray-100:where(.dark, .dark *) {
+    color: var(--color-gray-100);
+  }
+  .dark\:text-gray-200:where(.dark, .dark *) {
+    color: var(--color-gray-200);
+  }
+  .dark\:text-gray-300:where(.dark, .dark *) {
+    color: var(--color-gray-300);
+  }
+  .dark\:text-gray-400:where(.dark, .dark *) {
+    color: var(--color-gray-400);
+  }
   .dark\:text-violet-300:where(.dark, .dark *) {
     color: var(--color-violet-300);
   }
   .dark\:text-violet-500:where(.dark, .dark *) {
     color: var(--color-violet-500);
+  }
+  .dark\:text-white:where(.dark, .dark *) {
+    color: var(--color-white);
   }
   .dark\:\[color-scheme\:dark\]:where(.dark, .dark *) {
     color-scheme: dark;

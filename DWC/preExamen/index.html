@@ -8,23 +8,26 @@
     <link rel="stylesheet" href="src/output.css">
 </head>
 
-<body class="font-manrope">
-    <header class="flex flex-col gap-4 md:flex-row md:h-20 p-5 justify-around items-center border border-gray-200">
+<body class="font-manrope dark:bg-black dark:text-white">
+    <header
+        class="flex flex-col gap-4 md:flex-row md:h-20 p-5 justify-around items-center border-b border-gray-200 dark:border-gray-700">
 
         <a class="w-30" href="">
-            <img src="assets-png/logo-modo-claro.png" alt="">
+            <img class="dark:hidden" src="assets-png/logo-modo-claro.png" alt="">
+            <img class="hidden dark:block" src="assets-png/logo-modo-oscuro.png" alt="">
         </a>
 
-        <nav class="space-x-5">
-            <a class="hover:text-violet-600 text-gray-600" href="">Funciones</a>
-            <a class="hover:text-violet-600 text-gray-600" href="">Precios</a>
-            <a class="hover:text-violet-600 text-gray-600" href="">Empezar</a>
+        <nav class="space-x-5 text-gray-600 dark:text-gray-300">
+            <a class="hover:text-violet-600" href="">Funciones</a>
+            <a class="hover:text-violet-600" href="">Precios</a>
+            <a class="hover:text-violet-600" href="">Empezar</a>
             <a class="bg-purple-600 text-white p-3 rounded-3xl" href="">Prueba gratis</a>
         </nav>
 
-        <button id="modoOscuro" class="inline-flex p-2 border border-gray-300 rounded-full" href="">
-            <img class="w-5 cursor-pointer" src="assets-png/icono-luna.png" alt="">
-            <img class="w-5 hidden" src="assets-png/icono-sol.png" alt="">
+        <button id="modoOscuro" class="inline-flex p-2 border border-gray-300 dark:border-gray-700 rounded-full"
+            href="">
+            <img class="w-5 cursor-pointer dark:hidden" src="assets-png/icono-luna.png" alt="">
+            <img class="w-5 hidden dark:block" src="assets-png/icono-sol.png" alt="">
         </button>
     </header>
 
@@ -33,69 +36,84 @@
             <div class="grid md:grid-cols-2 items-center w-[90%] mx-auto pt-25 gap-10 md:gap-20">
                 <div>
                     <h1 class="text-4xl md:text-7xl font-bold">Tu equipo, por fin en la misma página</h1>
-                    <p class="text-gray-600 text-base md:text-lg mt-6 mb-9 max-w-110">Nimbo reúne tareas, fechas y
-                        responsables en
-                        tableros
-                        claros. Menos reuniones, más trabajo hecho.</p>
+                    <p class="text-gray-600 dark:text-gray-400 text-base md:text-lg mt-6 mb-9 max-w-110">
+                        Nimbo reúne tareas, fechas y responsables en tableros claros. Menos reuniones, más trabajo
+                        hecho.</p>
                     <a class="bg-purple-600 text-white px-4 py-3 rounded-xl mr-4 text-[15px]" href="">Empieza gratis</a>
                     <a class="border border-gray-400 px-4 py-3 rounded-xl font-medium text-[15px]" href="">Ver
                         funciones</a>
-                    <span class="block mt-5 text-[12px] text-gray-500">Sin trajeta de crédito. Cancela cuando
-                        quieras.</span>
+                    <span class="block mt-5 text-[12px] text-gray-500 dark:text-gray-400">
+                        Sin trajeta de crédito. Cancela cuando quieras.</span>
                 </div>
 
-                <img class=" rounded-xl border border-gray-200" src="assets-png/hero-modo-claro.png" alt="">
+                <img class=" rounded-xl border border-gray-200 dark:hidden" src="assets-png/hero-modo-claro.png" alt="">
+                <img class=" rounded-xl border border-gray-700 hidden dark:block" src="assets-png/hero-modo-oscuro.png"
+                    alt="">
             </div>
         </section>
 
         <section class="w-[90%] mx-auto py-25">
             <h2 class="text-3xl md:text-4xl font-semibold">Todo lo que tu equipo necesita</h2>
-            <p class="text-gray-600 text-base md:text-lg mt-3 mb-9 max-w-130">Seis herramientas pensadas para que nadie
-                pregunte "¿quien se encarga de esto?"</p>
+            <p class="text-gray-600 dark:text-gray-400 text-base md:text-lg mt-3 mb-9 max-w-130">
+                Seis herramientas pensadas para que nadie pregunte "¿quien se encarga de esto?"</p>
+
             <div class="grid md:grid-cols-3 gap-6">
-                <article class="bg-[#f7f9fc] p-5 rounded-xl border border-gray-200">
+                <article
+                    class="bg-[#f7f9fc] dark:bg-[#101729] p-5 rounded-xl border border-gray-200 dark:border-gray-700">
                     <img class="w-10 h-10 bg-violet-100 rounded-xl p-2 mb-3" src="assets-png/icono-tableros.png" alt="">
                     <h4 class="text-lg font-semibold mb-2">Tableros</h4>
-                    <p class="text-gray-600"> Arrastra tareas entre «Por hacer», «En curso» y «Hecho».</p>
+                    <p class="text-gray-600 dark:text-gray-400">
+                        Arrastra tareas entre «Por hacer», «En curso» y «Hecho».</p>
                 </article>
-                <article class="bg-[#f7f9fc] p-5 rounded-xl border border-gray-200">
+                <article
+                    class="bg-[#f7f9fc] dark:bg-[#101729] p-5 rounded-xl border border-gray-200 dark:border-gray-700">
                     <img class="w-10 h-10 bg-violet-100 rounded-xl p-2 mb-3" src="assets-png/icono-tareas.png" alt="">
                     <h4 class="text-lg font-semibold mb-2">Fechas límite</h4>
-                    <p class="text-gray-600"> Cada tarea tiene su fecha y se ordena sola en el calendario.</p>
+                    <p class="text-gray-600 dark:text-gray-400">
+                        Cada tarea tiene su fecha y se ordena sola en el calendario.</p>
                 </article>
-                <article class="bg-[#f7f9fc] p-5 rounded-xl border border-gray-200">
+                <article
+                    class="bg-[#f7f9fc] dark:bg-[#101729] p-5 rounded-xl border border-gray-200 dark:border-gray-700">
                     <img class="w-10 h-10 bg-violet-100 rounded-xl p-2 mb-3" src="assets-png/icono-equipos.png" alt="">
                     <h4 class="text-lg font-semibold mb-2">Equipos</h4>
-                    <p class="text-gray-600">Asigna responsables y comparte tableros con quien quieras.</p>
+                    <p class="text-gray-600 dark:text-gray-400">
+                        Asigna responsables y comparte tableros con quien quieras.</p>
                 </article>
-                <article class="bg-[#f7f9fc] p-5 rounded-xl border border-gray-200">
+                <article
+                    class="bg-[#f7f9fc] dark:bg-[#101729] p-5 rounded-xl border border-gray-200 dark:border-gray-700">
                     <img class="w-10 h-10 bg-violet-100 rounded-xl p-2 mb-3" src="assets-png/icono-avisos.png" alt="">
                     <h4 class="text-lg font-semibold mb-2">Avisos</h4>
-                    <p class="text-gray-600">Recibe un aviso solo cuando algo te toca a ti.</p>
+                    <p class="text-gray-600 dark:text-gray-400">
+                        Recibe un aviso solo cuando algo te toca a ti.</p>
                 </article>
-                <article class="bg-[#f7f9fc] p-5 rounded-xl border border-gray-200">
+                <article
+                    class="bg-[#f7f9fc] dark:bg-[#101729] p-5 rounded-xl border border-gray-200 dark:border-gray-700">
                     <img class="w-10 h-10 bg-violet-100 rounded-xl p-2 mb-3" src="assets-png/icono-automatizar.png"
                         alt="">
                     <h4 class="text-lg font-semibold mb-2">Automatizaciones</h4>
-                    <p class="text-gray-600">Mueve tareas y avisa al equipo sin hacer nada a mano.</p>
+                    <p class="text-gray-600 dark:text-gray-400">
+                        Mueve tareas y avisa al equipo sin hacer nada a mano.</p>
                 </article>
-                <article class="bg-[#f7f9fc] p-5 rounded-xl border border-gray-200">
+                <article
+                    class="bg-[#f7f9fc] dark:bg-[#101729] p-5 rounded-xl border border-gray-200 dark:border-gray-700">
                     <img class="w-10 h-10 bg-violet-100 rounded-xl p-2 mb-3" src="assets-png/icono-informes.png" alt="">
                     <h4 class="text-lg font-semibold mb-2">Informes</h4>
-                    <p class="text-gray-600">Mira cuánto se ha hecho esta semana y qué se retrasa.</p>
+                    <p class="text-gray-600 dark:text-gray-400">
+                        Mira cuánto se ha hecho esta semana y qué se retrasa.</p>
                 </article>
             </div>
         </section>
 
-        <section class="bg-[#f7f9fc] py-25">
+        <section class="bg-[#f7f9fc] dark:bg-[#101729] py-25">
             <div class="w-[90%] mx-auto ">
                 <div class="text-center mb-12">
                     <h2 class="text-3xl md:text-4xl font-semibold"> Un plan para cada equipo </h2>
-                    <p class="text-gray-600 text-base md:text-lg mt-3"> Empieza gratis y cambia de plan cuando lo
-                        necesites.</p>
+                    <p class="text-gray-600 dark:text-gray-400 text-base md:text-lg mt-3">
+                        Empieza gratis y cambia de plan cuando lo necesites.</p>
                 </div>
                 <div class="grid md:grid-cols-3 gap-6 items-center">
-                    <article class="bg-white p-10 border border-gray-200 rounded-2xl">
+                    <article
+                        class="bg-white dark:bg-black p-10 border border-gray-200 dark:border-gray-700 rounded-2xl">
                         <h4 class="text-xl md:text-lg font-semibold">Gratis</h4>
                         <p><strong class="text-[38px]">0 €</strong></p>
                         <p class="text-sm text-[#7889a3] dark:text-[#8593aa]">Para probar Nimbo</p>
@@ -142,30 +160,31 @@
                         </p>
                         <ul class="grid gap-3 mt-[26px] mb-[30px] text-[#566580] dark:text-[#b6becd] !text-[#e1d5fc]">
                             <li class="flex gap-3">
-                                <span class="font-bold text-yellow-300 dark:text-violet-500">
+                                <span class="font-bold text-yellow-300">
                                     ✓
                                 </span>
                                 Tableros ilimitados
                             </li>
                             <li class="flex gap-3">
-                                <span class="font-bold text-yellow-300 dark:text-violet-500 ">
+                                <span class="font-bold text-yellow-300">
                                     ✓
                                 </span>
                                 Automatizaciones
                             </li>
                             <li class="flex gap-3">
-                                <span class="font-bold text-yellow-300 dark:text-violet-500 ">
+                                <span class="font-bold text-yellow-300 ">
                                     ✓
                                 </span>
                                 Informes semanales
                             </li>
                         </ul>
-                        <a class="block text-center py-3 px-2 rounded-xl text-violet-600 bg-white dark:text-violet-300 font-semibold"
+                        <a class="block text-center py-3 px-2 rounded-xl text-violet-600 bg-white font-semibold"
                             href="">
                             Elegir Equipo
                         </a>
                     </article>
-                    <article class="bg-white p-10 border border-gray-200 rounded-2xl">
+                    <article
+                        class="bg-white dark:bg-black p-10 border border-gray-200 dark:border-gray-700 rounded-2xl">
                         <h4 class="text-xl md:text-lg font-semibold">Empresa</h4>
                         <p><strong class="text-[38px]"> 20 €</strong>
                             <span class="text-base text-[#7889a3]">
@@ -203,16 +222,17 @@
         </section>
 
         <section class="py-20">
-            <div class="bg-[#101729] rounded-3xl w-[90%] md:w-[60%] mx-auto text-center">
+            <div class="bg-[#101729] dark:bg-purple-600 rounded-3xl w-[90%] md:w-[60%] mx-auto text-center">
                 <div class="p-10">
                     <h2 class="text-white text-3xl md:text-4xl font-semibold">Organiza tu primer tablero hoy</h2>
-                    <p class="text-gray-400 text-base md:text-lg mt-3 mb-6">Déjanos tu correo y te enviamos el acceso en
-                        un minuto</p>
+                    <p class="text-gray-400 dark:text-gray-300 text-base md:text-lg mt-3 mb-6">
+                        Déjanos tu correo y te enviamos el acceso en un minuto</p>
                     <form action="">
-                        <input class="bg-gray-700 text-gray-300 rounded-xl p-3 border border-gray-600 mr-2" type="email"
-                            id="correo" name="correo" placeholder="tu@empresa.com" required>
-                        <button class="rounded-xl bg-yellow-300 text-zinc-900 font-bold p-3" type="submit">Quiero
-                            acceso</button>
+                        <input
+                            class="bg-gray-700 dark:bg-purple-500 text-gray-300 dark:text-gray-100 rounded-xl p-3 border border-gray-600 dark:border-gray-400 mr-2"
+                            type="email" id="correo" name="correo" placeholder="tu@empresa.com" required>
+                        <button class="rounded-xl bg-yellow-300 text-zinc-900 font-bold p-3" type="submit">
+                            Quiero acceso</button>
                     </form>
                 </div>
             </div>
@@ -220,10 +240,12 @@
     </main>
 
     <footer>
-        <div class="border-y border-gray-200 py-10 md:py-15 px-6 md:px-20 grid grid-cols-2 md:grid-cols-4 gap-8 ">
+        <div
+            class="border-y border-gray-200 dark:border-gray-700 py-10 md:py-15 px-6 md:px-20 grid grid-cols-2 md:grid-cols-4 gap-8 ">
             <div>
                 <a href="">
-                    <img class="w-30" src="assets-png/logo-modo-claro.png" alt="">
+                    <img class="w-30 dark:hidden" src="assets-png/logo-modo-claro.png" alt="">
+                    <img class="w-30 hidden dark:block" src="assets-png/logo-modo-oscuro.png" alt="">
                 </a>
                 <p class="mt-3 text-sm text-[#7889a3] dark:text-[#8593aa]">Tareas en equipo sin ruido.</p>
             </div>
