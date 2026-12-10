@@ -2,9 +2,12 @@ services:
   web:
     build: .
     ports:
-      - "127.0.0.1:8080:80"
-    volumes:
-      - ./app:/var/www/html
+      - "127.0.0.1:${WEB_PORT}:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
     depends_on:
       db:
         condition: service_healthy
@@ -12,10 +15,10 @@ services:
   db:
     image: mysql:8.4
     environment:
-      MYSQL_ROOT_PASSWORD: root123
-      MYSQL_DATABASE: catalogo
-      MYSQL_USER: alumno
-      MYSQL_PASSWORD: alumno123
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
     volumes:
       - datos_mysql:/var/lib/mysql
       - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro

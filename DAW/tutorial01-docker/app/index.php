@@ -26,7 +26,7 @@ $equipos = $pdo->query('SELECT * FROM equipo ORDER BY id')->fetchAll();
 </head>
 
 <body>
-    <h1>Catálogo de equipos</h1>
+    <h1>Catálogo desplegado</h1>
     <p><?= htmlspecialchars($error ?? '') ?></p>
     <form method="post">
         <input name="nombre" placeholder="Nombre" maxlength="100" required>
