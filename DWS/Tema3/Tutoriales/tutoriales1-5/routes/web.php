@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\TallerController;
+use App\Http\Controllers\InscripcionController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -9,10 +10,6 @@ Route::get('/', function () {
 
 Route::get('/saludo', function () {
     return 'Hola desde mi primera ruta';
-});
-
-Route::get('/estado', function () {
-    return 'Aplicación preparada';
 });
 
 Route::get('/saludar/{nombre}', function (string $nombre) {
@@ -33,3 +30,9 @@ Route::get('/talleres', [TallerController::class, 'index'])
 Route::get('/talleres/{id}', [TallerController::class, 'detalle'])
     ->whereNumber('id')
     ->name('talleres.detalle');
+
+Route::get('/inscripcion', [InscripcionController::class, 'formulario'])
+    ->name('inscripcion.formulario');
+
+Route::post('/inscripcion', [InscripcionController::class, 'guardar'])
+    ->name('inscripcion.guardar');

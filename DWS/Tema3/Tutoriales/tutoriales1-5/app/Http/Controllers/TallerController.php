@@ -25,7 +25,7 @@ class TallerController extends Controller
         ];
 
         foreach ($talleres as $taller) {
-            if ($taller['id'] === $id) {
+            if ($id === $taller['id']) {
                 return view('talleres.detalle', ['taller' => $taller]);
             }
         }
