@@ -39,6 +39,10 @@ p {
     font-size: 20px;
 }
 
+body {
+    background-color: var(--nieve);
+}
+
 header#header {
     min-height: 73px;
     background: var(--pino);
@@ -66,9 +70,11 @@ header#header {
 
 section#banner {
     background: var(--pino);
+    min-height: 680px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
+    gap: 90px;
     padding: 80px;
 
 
@@ -78,13 +84,17 @@ section#banner {
 
     h1 {
         color: var(--nieve);
-        font-size: 100px;
+        font-size: 90px;
+        font-weight: 400;
         max-width: 600px;
+
 
         span {
             color: var(--oro);
             font-family: serif;
-            font-size: 100px;
+            font-size: inherit;
+            font-style: italic;
+            letter-spacing: normal;
 
         }
     }
@@ -92,6 +102,8 @@ section#banner {
     p {
         margin: 20px 0;
         color: var(--papel);
+        max-width: 70%;
+        line-height: 1.5;
     }
 
     a {
@@ -104,203 +116,204 @@ section#banner {
     }
 
     img {
-        max-width: 50%;
-        max-height: 400px;
+        max-height: 500px;
+        width: auto;
     }
 }
 
-main#home {
-    background-color: var(--nieve);
+
+
+span {
+    text-transform: uppercase;
+}
+
+section#coleccion {
+    padding: 100px 80px;
+    text-align: center;
 
     span {
-        text-transform: uppercase;
+        color: var(--baya);
     }
 
-    section#coleccion {
-        padding: 100px 80px;
-        text-align: center;
-
-        span {
-            color: var(--baya);
-        }
-
-        h2 {
-            color: var(--noche);
-            margin-bottom: 40px;
-        }
-
-        div {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-
-            article {
-                img {
-                    background-color: var(--papel);
-                    border-top-left-radius: 999px;
-                    border-top-right-radius: 999px;
-                    padding: 30px 40px;
-                }
-
-                h3 {
-                    color: var(--noche);
-                    margin: 20px 0 5px;
-                    font-size: 25px;
-                }
-
-                p:last-of-type {
-                    padding-top: 15px;
-                    color: var(--baya);
-                    font-size: 16px;
-                }
-            }
-        }
+    h2 {
+        color: var(--noche);
+        margin-bottom: 40px;
     }
 
-    section#frase {
-        background-color: var(--baya);
-        text-align: center;
-        padding: 90px 0;
+    div {
+        display: flex;
+        justify-content: center;
+        max-width: 1050px;
+        margin: auto;
+        gap: 40px;
 
-        p:first-child {
-            color: var(--oro);
-            margin-bottom: 20px;
-        }
-
-        p:last-of-type {
-            color: var(--nieve);
-            font-style: italic;
-            font-size: 45px;
-            max-width: 700px;
-            margin: auto;
-            line-height: 1.2;
-        }
-    }
-
-    section#calendario {
-        text-align: center;
-        padding: 100px 0;
-
-        span {
-            color: var(--baya);
-        }
-
-        h2 {
-            color: var(--noche);
-            margin-bottom: 70px;
-        }
-
-        div {
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 15px;
-            width: 55%;
-            margin: auto;
-
-            p {
-                height: 150px;
-                border-radius: 10px;
-                display: flex;
-                justify-content: center;
-                align-items: center;
+        article {
+            img {
+                background-color: var(--papel);
                 border-top-left-radius: 999px;
                 border-top-right-radius: 999px;
+                padding: 30px 40px;
             }
 
-            p:nth-child(-n+12) {
-                background-color: var(--pino);
-                color: var(--nieve);
+            h3 {
+                color: var(--noche);
+                margin: 20px 0 5px;
+                font-size: 25px;
             }
 
-            p:nth-child(13) {
-                background-color: var(--oro);
-            }
-
-            p:nth-child(n+14):nth-child(-n+23) {
-                border: var(--oro);
-                border-style: solid;
-            }
-
-            p:nth-child(24) {
-                background-color: var(--baya);
-            }
-        }
-    }
-
-    section#talleres {
-        text-align: center;
-        padding: 100px 0;
-
-        span {
-            color: var(--baya);
-        }
-
-        h2 {
-            color: var(--noche);
-            margin-bottom: 70px;
-        }
-
-        >div {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            width: 60%;
-            margin: auto;
-            padding: 25px 0;
-            border-bottom: 1px solid var(--oro);
-
-            div {
-                display: flex;
-                align-items: center;
-                gap: 30px;
-
-                span {
-                    font-style: italic;
-                    font-weight: 600;
-                }
-
-                p {
-                    color: var(--noche);
-                    font-size: 22px;
-                }
-            }
-
-        }
-    }
-
-    section#correo {
-        text-align: center;
-        background-color: var(--papel);
-        width: 60%;
-        margin: auto;
-        padding: 70px 0;
-        border-radius: 50% 50% 5px 5px / 40px 40px 5px 5px;
-
-        h2 {
-            color: var(--noche);
-        }
-
-        form {
-            margin-top: 30px;
-
-            input {
-                padding: 10px 20px;
-                background-color: var(--nieve);
-                border: 1px solid var(--pino);
-                border-radius: 25px;
-                margin-right: 10px;
-            }
-
-            button {
-                color: var(--nieve);
-                background-color: var(--pino);
-                padding: 10px 20px;
-                border-radius: 25px;
-                border: none;
+            p:last-of-type {
+                padding-top: 15px;
+                color: var(--baya);
+                font-size: 16px;
             }
         }
     }
 }
+
+section#frase {
+    background-color: var(--baya);
+    text-align: center;
+    padding: 90px 0;
+
+    p:first-child {
+        color: var(--oro);
+        margin-bottom: 20px;
+    }
+
+    p:last-of-type {
+        color: var(--nieve);
+        font-style: italic;
+        font-size: 45px;
+        max-width: 700px;
+        margin: auto;
+        line-height: 1.2;
+    }
+}
+
+section#calendario {
+    text-align: center;
+    padding: 100px 0;
+
+    span {
+        color: var(--baya);
+    }
+
+    h2 {
+        color: var(--noche);
+        margin-bottom: 70px;
+    }
+
+    div {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 15px;
+        width: 55%;
+        margin: auto;
+
+        p {
+            height: 150px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-top-left-radius: 999px;
+            border-top-right-radius: 999px;
+        }
+
+        p:nth-child(-n+12) {
+            background-color: var(--pino);
+            color: var(--nieve);
+        }
+
+        p:nth-child(13) {
+            background-color: var(--oro);
+        }
+
+        p:nth-child(n+14):nth-child(-n+23) {
+            border: var(--oro);
+            border-style: solid;
+        }
+
+        p:nth-child(24) {
+            background-color: var(--baya);
+        }
+    }
+}
+
+section#talleres {
+    text-align: center;
+    padding: 100px 0;
+
+    span {
+        color: var(--baya);
+    }
+
+    h2 {
+        color: var(--noche);
+        margin-bottom: 70px;
+    }
+
+    >div {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 60%;
+        margin: auto;
+        padding: 25px 0;
+        border-bottom: 1px solid var(--oro);
+
+        div {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+
+            span {
+                font-style: italic;
+                font-weight: 600;
+            }
+
+            p {
+                color: var(--noche);
+                font-size: 22px;
+            }
+        }
+
+    }
+}
+
+section#correo {
+    text-align: center;
+    background-color: var(--papel);
+    width: 60%;
+    margin: 0 auto 100px;
+    padding: 70px 0;
+    border-radius: 50% 50% 5px 5px / 40px 40px 5px 5px;
+
+    h2 {
+        color: var(--noche);
+    }
+
+    form {
+        margin-top: 30px;
+
+        input {
+            padding: 10px 20px;
+            background-color: var(--nieve);
+            border: 1px solid var(--pino);
+            border-radius: 25px;
+            margin-right: 10px;
+        }
+
+        button {
+            color: var(--nieve);
+            background-color: var(--pino);
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: none;
+        }
+    }
+}
+
 
 footer {
     min-height: 90px;
@@ -320,5 +333,158 @@ footer {
 
     p {
         font-size: 14px;
+    }
+}
+
+@media (width < 768px) {
+
+    h2 {
+        font-size: 32px;
+        font-weight: 400;
+    }
+
+    p {
+        font-size: 16px;
+    }
+
+    span {
+        font-size: 12px;
+    }
+
+    /* HEADER */
+    header#header {
+        flex-direction: column;
+        justify-content: center;
+        gap: 20px;
+        padding: 30px 0;
+    }
+
+
+    /* BANNER */
+    section#banner {
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        padding: 50px 30px 100px;
+        gap: 60px;
+
+        h1 {
+            font-size: 50px;
+        }
+
+        p {
+            line-height: 1.7;
+            margin: 25px auto 40px;
+        }
+    }
+
+
+    main#home {
+
+        /* COLECCIÓN */
+        section#coleccion {
+            padding: 100px 50px;
+
+            div {
+                flex-direction: column;
+
+                article {
+
+                    h3 {
+                        font-size: 22px;
+                        font-weight: 400;
+                    }
+
+                    p:last-of-type {
+                        font-size: 14px;
+                    }
+                }
+            }
+        }
+
+        /* FRASE */
+        section#frase {
+            padding-inline: 50px;
+
+            p:last-of-type {
+                font-size: 26px;
+                line-height: 1.4;
+            }
+        }
+
+
+        /* CALENDARIO */
+
+        section#calendario {
+            padding: 100px 50px;
+
+            h2 {
+                margin-bottom: 50px;
+            }
+
+            div {
+                width: 100%;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 12px;
+
+                p {
+                    height: 90px;
+                }
+            }
+        }
+
+        /* TALLERES */
+        section#talleres {
+            padding: 0 50px 100px;
+
+            h2 {
+                margin-bottom: 40px;
+            }
+
+            >div {
+                flex-direction: column;
+                width: 100%;
+                gap: 10px;
+
+                div {
+                    flex-direction: column;
+                    gap: 5px;
+
+                    span {
+                        font-weight: 400;
+                    }
+
+                    p {
+                        font-size: 22px;
+                    }
+                }
+            }
+        }
+
+        /* CORREO */
+        section#correo {
+            width: 85%;
+            margin: 0 auto 100px;
+            padding: 40px 20px;
+
+            form {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+
+                input {
+                    width: 100%;
+                    margin-bottom: 10px;
+                }
+            }
+        }
+    }
+
+    /* FOOTER */
+    footer {
+        justify-content: center;
+        gap: 15px;
+        padding: 40px 0;
     }
 }
