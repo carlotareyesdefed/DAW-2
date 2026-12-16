@@ -1,0 +1,402 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    --amarillo: #ffd710;
+    --coral: #ff6949;
+    --lila: #b7a4f8;
+    --negro: #151515;
+    --blanco: #fff;
+    --sombra: 7px 7px 0 var(--negro);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Space Grotesk', Arial, sans-serif;
+    color: var(--negro);
+    line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+.logo,
+.numero,
+#lema,
+#cuotas strong {
+    font-family: Anton, Impact, 'Arial Narrow', sans-serif;
+    font-weight: 400;
+    line-height: 1.05;
+}
+
+h2 {
+    font-size: 56px;
+    margin-bottom: 48px;
+}
+
+h3 {
+    font-size: 27px;
+}
+
+a {
+    color: inherit;
+}
+
+section {
+    padding: 80px 8.33%;
+}
+
+.logo {
+    font-size: 28px;
+    text-decoration: none;
+}
+
+.boton {
+    display: inline-block;
+    border: 2px solid var(--negro);
+    background: var(--blanco);
+    padding: 12px 25px;
+    text-decoration: none;
+    text-align: center;
+    font: 700 14px 'Space Grotesk', Arial, sans-serif;
+    color: var(--negro);
+    cursor: pointer;
+}
+
+.oscuro {
+    background: var(--negro);
+    color: var(--blanco);
+}
+
+.fuerza {
+    background: var(--amarillo);
+}
+
+.cardio {
+    background: var(--coral);
+}
+
+.movilidad {
+    background: var(--lila);
+}
+
+.equipo {
+    background: var(--blanco);
+}
+
+/* HEADER */
+header#header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 8.33%;
+    border-bottom: 2px solid var(--negro);
+}
+
+header#header nav {
+    display: flex;
+    gap: 28px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+header#header .boton {
+    padding: 9px 22px;
+}
+
+/* BANNER */
+section#banner {
+    background: var(--amarillo);
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 60px;
+    align-items: center;
+}
+
+section#banner span {
+    display: inline-block;
+    background: var(--negro);
+    color: var(--blanco);
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+section#banner h1 {
+    font-size: clamp(70px, 9.5vw, 145px);
+    margin: 22px 0 25px;
+}
+
+section#banner p {
+    max-width: 430px;
+    font-size: 18px;
+    margin-bottom: 24px;
+}
+
+section#banner img {
+    display: block;
+    width: 100%;
+    border: 2px solid var(--negro);
+    box-shadow: var(--sombra);
+}
+
+section#banner .boton {
+    box-shadow: 5px 5px 0 var(--negro);
+}
+
+#lema {
+    background: var(--negro);
+    color: var(--blanco);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 8.33%;
+    font-size: 27px;
+}
+
+/* CLASES */
+.tarjetas {
+    display: grid;
+    gap: 22px;
+}
+
+.tarjetas article {
+    border: 2px solid var(--negro);
+    box-shadow: var(--sombra);
+    padding: 22px;
+}
+
+section#clases .tarjetas {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+section#clases article {
+    min-height: 310px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.numero {
+    font-size: 54px;
+}
+
+section#clases p {
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+section#clases small {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* HORARIO */
+section#horario {
+    background: var(--lila);
+    border-block: 2px solid var(--negro);
+}
+
+.tabla {
+    overflow-x: auto;
+    padding: 0 7px 7px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background: var(--blanco);
+    box-shadow: var(--sombra);
+}
+
+th,
+td {
+    border: 2px solid var(--negro);
+    padding: 12px 8px;
+    text-align: center;
+    font-size: 15px;
+}
+
+thead {
+    background: var(--negro);
+    color: var(--blanco);
+}
+
+/* CUOTAS */
+section#cuotas .tarjetas {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+section#cuotas article {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+}
+
+section#cuotas article p {
+    margin: 20px 0 22px;
+    font-size: 14px;
+}
+
+section#cuotas strong {
+    font-size: 64px;
+}
+
+section#cuotas ul {
+    list-style: none;
+    margin-bottom: 28px;
+}
+
+section#cuotas li {
+    border-top: 2px solid var(--negro);
+    padding: 10px 0;
+    font-size: 14px;
+}
+
+section#cuotas .boton {
+    margin-top: auto;
+    box-shadow: 5px 5px 0 var(--negro);
+}
+
+/* ZONA SOCIOS */
+section#socios {
+    background: var(--coral);
+    border-top: 2px solid var(--negro);
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 60px;
+    align-items: center;
+}
+
+section#socios h2 {
+    margin-bottom: 22px;
+}
+
+section#socios p {
+    max-width: 500px;
+}
+
+section#socios form {
+    background: var(--blanco);
+    border: 2px solid var(--negro);
+    box-shadow: var(--sombra);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+}
+
+section#socios label {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+section#socios input {
+    width: 100%;
+    border: 2px solid var(--negro);
+    padding: 12px;
+    margin-bottom: 18px;
+    font: inherit;
+    font-size: 14px;
+}
+
+section#socios form a {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 26px;
+}
+
+footer {
+    background: var(--negro);
+    color: var(--blanco);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px 8.33%;
+    gap: 20px;
+}
+
+footer p {
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+@media (width < 768px) {
+    section {
+        padding: 50px 24px;
+    }
+
+    h2 {
+        font-size: 36px;
+        margin-bottom: 28px;
+    }
+
+    header#header {
+        flex-direction: column;
+        gap: 16px;
+        padding: 20px;
+    }
+
+    section#banner,
+    section#socios {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    section#banner h1 {
+        font-size: clamp(65px, 15vw, 100px);
+    }
+
+    section#banner img {
+        max-width: 420px;
+        margin: auto;
+    }
+
+    #lema {
+        flex-wrap: wrap;
+        justify-content: center;
+        font-size: 19px;
+        padding: 18px 24px;
+    }
+
+    section#clases .tarjetas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    section#clases article {
+        min-height: 240px;
+        padding: 16px;
+    }
+
+    .numero {
+        font-size: 42px;
+    }
+
+    table {
+        min-width: 510px;
+    }
+
+    section#cuotas .tarjetas {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 24px;
+    }
+}
+
+@media (width < 400px) {
+    section#clases .tarjetas {
+        grid-template-columns: 1fr;
+    }
+}

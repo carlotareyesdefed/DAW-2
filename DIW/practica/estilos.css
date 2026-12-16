@@ -1,0 +1,211 @@
+:root {
+    --amarillo: #ffd710;
+    --coral: #ff6949;
+    --lila: #b7a4f8;
+    --negro: #151515;
+    --blanco: #fff;
+    --sombra: 7px 7px 0 var(--negro);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-family: sans-serif;
+}
+
+a {
+    color: inherit;
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 900;
+    line-height: 1.05;
+}
+
+h2 {
+    font-size: 53px;
+    margin-bottom: 48px;
+}
+
+h3 {
+    font-size: 27px;
+}
+
+.boton {
+    display: inline-block;
+    border: 2px solid var(--negro);
+    background: var(--blanco);
+    padding: 12px 25px;
+    text-decoration: none;
+    text-align: center;
+    color: var(--negro);
+    font-size: 15px;
+    cursor: pointer;
+}
+
+header#header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 80px;
+    border-bottom: 2px solid var(--negro);
+
+    >a:first-child {
+        text-decoration: none;
+        font-weight: 900;
+        font-size: 20px;
+    }
+
+    nav {
+        display: flex;
+        gap: 20px;
+        font-size: 15px;
+    }
+}
+
+section#banner {
+    background-color: var(--amarillo);
+    padding: 80px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+
+    div {
+
+        span {
+            display: inline-block;
+            color: var(--blanco);
+            background-color: var(--negro);
+            font-size: 10px;
+            padding: 10px 15px;
+        }
+
+        h1 {
+            font-size: 100px;
+            width: min-content;
+            line-height: 1;
+            margin: 20px 0 25px;
+        }
+
+        p {
+            width: 70%;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        a {
+            background-color: var(--negro);
+            color: var(--blanco);
+            box-shadow: var(--sombra);
+        }
+    }
+
+    img {
+        max-width: 20%;
+        border: 2px solid var(--negro);
+        box-shadow: var(--sombra);
+    }
+}
+
+section#frase {
+    background-color: var(--negro);
+    color: var(--blanco);
+    padding: 30px 60px;
+    font-weight: 700;
+    font-size: 20px;
+    display: flex;
+    justify-content: space-around;
+}
+
+section#clases {
+    padding: 80px 0;
+    padding-left: 150px;
+
+    h2 {}
+
+    >div {
+        display: flex;
+        gap: 20px;
+
+        article:first-child {
+            background-color: var(--amarillo);
+            box-shadow: var(--sombra);
+            padding: 20px;
+
+            span {
+                display: inline-block;
+                font-size: 53px;
+                font-weight: 900;
+                margin-bottom: 60px;
+            }
+
+            p {
+                width: 90%;
+                margin: 20px 0;
+            }
+
+        }
+
+        article:nth-child(2) {
+            background-color: var(--coral);
+            box-shadow: var(--sombra);
+            padding: 20px;
+
+            span {
+                display: inline-block;
+                font-size: 53px;
+                font-weight: 900;
+                margin-bottom: 60px;
+            }
+
+            p {
+                width: 90%;
+                margin: 20px 0;
+            }
+        }
+
+        article:nth-child(3) {
+            background-color: var(--lila);
+            box-shadow: var(--sombra);
+            padding: 20px;
+
+            span {
+                display: inline-block;
+                font-size: 53px;
+                font-weight: 900;
+                margin-bottom: 60px;
+            }
+
+            p {
+                width: 90%;
+                margin: 20px 0;
+            }
+        }
+
+        article:last-child {
+            box-shadow: var(--sombra);
+            padding: 20px;
+
+            span {
+                display: inline-block;
+                font-size: 53px;
+                font-weight: 900;
+                margin-bottom: 60px;
+            }
+
+            p {
+                width: 90%;
+                margin: 20px 0;
+            }
+        }
+
+
+    }
+}

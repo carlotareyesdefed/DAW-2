@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gymnastica</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+    <header id="header">
+        <a href="#">GYMASTICA</a>
+        <nav>
+            <a href="#">Clases</a>
+            <a href="#">Horario</a>
+            <a href="#">Cuotas</a>
+        </nav>
+        <a class="boton" href="#">Zona socios</a>
+    </header>
+    <main>
+        <section id="banner">
+            <div>
+                <span>Club de entrenamiento</span>
+                <h1>SUDA. APUNTA. REPITE.</h1>
+                <p>Clases cortas, grupos pequeños y un cuaderno digital donde queda cada marca que bates.</p>
+                <a class="boton oscuro" href="#">Quiero probar gratis</a>
+            </div>
+            <img src="img/mancuerna.png" alt="">
+        </section>
+
+        <section id="frase">
+            <span>FUERZA</span><span>·</span><span>CARDIO</span><span>·</span><span>MOVILIDAD</span><span>·</span><span>CONSTANCIA</span>
+        </section>
+
+        <section id="clases">
+            <h2>ELIGE TU CLASE</h2>
+            <div>
+                <article>
+                    <span>01</span>
+                    <div>
+                        <h3>FUERZA</h3>
+                        <p>Barra, mancuernas y técnica corregida serie a serie.</p>
+                        <small>50 min · Todos los niveles</small>
+                    </div>
+                </article>
+                <article>
+                    <span>02</span>
+                    <div>
+                        <h3>CARDIO</h3>
+                        <p>Intervalos de remo, bici y comba al ritmo de la sala.</p>
+                        <small>40 min · Nivel medio</small>
+                    </div>
+                </article>
+                <article>
+                    <span>03</span>
+                    <div>
+                        <h3>MOVILIDAD</h3>
+                        <p>Cadera, espalda y hombros para moverte sin quejas.</p>
+                        <small>30 min · Todos los niveles</small>
+                    </div>
+                </article>
+                <article>
+                    <span>04</span>
+                    <div>
+                        <h3>EQUIPO</h3>
+                        <p>Circuitos por parejas. Nadie se queda atrás.</p>
+                        <small>45 min · Todos los niveles</small>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <section id="horario">
+            <h2>HORARIO SEMANAL</h2>
+            <div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Hora</th>
+                            <th>Lunes</th>
+                            <th>Martes</th>
+                            <th>Jueves</th>
+                            <th>Sábado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>07:00</td>
+                            <td class="fuerza">Fuerza</td>
+                            <td class="cardio">Cardio</td>
+                            <td class="fuerza">Fuerza</td>
+                            <td>Equipo</td>
+                        </tr>
+                        <tr>
+                            <td>10:00</td>
+                            <td class="movilidad">Movilidad</td>
+                            <td class="fuerza">Fuerza</td>
+                            <td class="cardio">Cardio</td>
+                            <td class="fuerza">Fuerza</td>
+                        </tr>
+                        <tr>
+                            <td>18:00</td>
+                            <td class="cardio">Cardio</td>
+                            <td>Equipo</td>
+                            <td class="movilidad">Movilidad</td>
+                            <td class="cardio">Cardio</td>
+                        </tr>
+                        <tr>
+                            <td>20:00</td>
+                            <td class="fuerza">Fuerza</td>
+                            <td class="movilidad">Movilidad</td>
+                            <td>Equipo</td>
+                            <td class="movilidad">Movilidad</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <section id="cuotas">
+            <h2>CUOTAS CLARAS</h2>
+            <div>
+                <article>
+                    <h3>SUELTO</h3>
+                    <p><strong>9 €</strong> por clase</p>
+                    <ul>
+                        <li>1 clase a elegir</li>
+                        <li>Vestuario y duchas</li>
+                        <li>Sin permanencia</li>
+                    </ul>
+                    <a class="boton" href="">Quiero probar gratis</a>
+                </article>
+                <article class="fuerza">
+                    <h3>CONSTANTE</h3>
+                    <p><strong>39 €</strong> al mes</p>
+                    <ul>
+                        <li>8 clases al mes</li>
+                        <li>Cuaderno digital</li>
+                        <li>Reserva desde el móvil</li>
+                    </ul>
+                    <a class="boton oscuro" href="">Quiero probar gratis</a>
+                </article>
+                <article>
+                    <h3>SIN LÍMITE</h3>
+                    <p><strong>55 €</strong> al mes</p>
+                    <ul>
+                        <li>Clases ilimitadas</li>
+                        <li>Cuaderno digital</li>
+                        <li>Revisión mensual</li>
+                    </ul>
+                    <a class="boton" href="">Quiero probar gratis</a>
+                </article>
+            </div>
+        </section>
+        <section id="socios">
+            <div>
+                <h2>TU CUADERNO DE MARCAS</h2>
+                <p>Entra para ver tus clases, tus pesos y tu racha. Si aún no eres socio, empieza con una clase de
+                    prueba.</p>
+            </div>
+            <form>
+                <label for="correo">Correo</label><input id="correo" type="email" placeholder="tucorreo@ejemplo.com"
+                    required>
+                <label for="password">Contraseña</label><input id="password" type="password"
+                    placeholder="Mínimo 8 caracteres" minlength="8" required>
+                <button class="boton oscuro" type="submit">Entrar</button>
+                <a href="">Quiero probar gratis</a>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <a href="#">GYMASTICA</a>
+        <p>Contenido ficticio creado para un ejercicio de maquetación.</p>
+    </footer>
+</body>
+
+</html>
